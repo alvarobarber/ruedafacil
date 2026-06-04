@@ -10,10 +10,20 @@ public class Vehiculo {
     private int numPlazas;
     private double precioPorDia;
     private String estado;
+    private int categoriaId;
 
-    public Vehiculo(String matricula, String marca, String modelo,
-                    int anioFabricacion, String tipoCombustible,
-                    int numPlazas, double precioPorDia, String estado) {
+    public Vehiculo() {}
+
+    //doble constructor para cualquier sentencia sql
+    public Vehiculo(String matricula,
+                    String marca,
+                    String modelo,
+                    int anioFabricacion,
+                    String tipoCombustible,
+                    int numPlazas,
+                    double precioPorDia,
+                    String estado,
+                    int categoriaId) {
 
         this.matricula = matricula;
         this.marca = marca;
@@ -23,25 +33,22 @@ public class Vehiculo {
         this.numPlazas = numPlazas;
         this.precioPorDia = precioPorDia;
         this.estado = estado;
+        this.categoriaId = categoriaId;
     }
 
+    //getters
     public String getMatricula() { return matricula; }
+    public String getMarca() { return marca; }
+    public String getModelo() { return modelo; }
+    public int getAnioFabricacion() { return anioFabricacion; }
+    public String getTipoCombustible() { return tipoCombustible; }
+    public int getNumPlazas() { return numPlazas; }
+    public double getPrecioPorDia() { return precioPorDia; }
+    public String getEstado() { return estado; }
+    public int getCategoriaId() { return categoriaId; }
 
-    public void setPrecioPorDia(double precioPorDia) {
-        this.precioPorDia = precioPorDia;
-    }
-
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    @Override
-    public String toString() {
-        return "Vehiculo{" +
-                "matricula='" + matricula + '\'' +
-                ", marca='" + marca + '\'' +
-                ", modelo='" + modelo + '\'' +
-                ", estado='" + estado + '\'' +
-                '}';
-    }
+    // setters (necesarios para modificar vehículo)
+    public void setMatricula(String matricula) { this.matricula = matricula; }
+    public void setPrecioPorDia(double precioPorDia) { this.precioPorDia = precioPorDia; }
+    public void setEstado(String estado) { this.estado = estado; }
 }

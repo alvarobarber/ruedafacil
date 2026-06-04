@@ -1,34 +1,25 @@
 package modelo;
 
-public class Cliente {
+//herencia
+public class Cliente extends Persona {
 
-    private String nombreCompleto;
-    private String dni;
-    private String telefono;
-    private String email;
     private String direccion;
-    private String numeroCarnet;
+    private String carnetConducir;
 
-    public Cliente(String nombreCompleto, String dni, String telefono,
-                   String email, String direccion, String numeroCarnet) {
-        this.nombreCompleto = nombreCompleto;
-        this.dni = dni;
-        this.telefono = telefono;
-        this.email = email;
+    //hereda atributos de persona mediante "super"
+    public Cliente(int id, String nombreCompleto, String telefono, String email,
+                   String direccion, String carnetConducir) {
+        super(id, nombreCompleto, telefono, email);
         this.direccion = direccion;
-        this.numeroCarnet = numeroCarnet;
+        this.carnetConducir = carnetConducir;
     }
 
-    public String getNombreCompleto() { return nombreCompleto; }
-    public String getDni() { return dni; }
+    //getters
+    public String getDireccion() {
+        return direccion;
+    }
 
-    public void setNombreCompleto(String nombreCompleto) { this.nombreCompleto = nombreCompleto; }
-
-    @Override
-    public String toString() {
-        return "Cliente{" +
-                "nombre='" + nombreCompleto + '\'' +
-                ", dni='" + dni + '\'' +
-                '}';
+    public String getCarnetConducir() {
+        return carnetConducir;
     }
 }
